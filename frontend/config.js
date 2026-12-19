@@ -1,3 +1,3 @@
-// Local development default. After deploying the backend, replace this value
-// with your Render backend URL (without a trailing slash).
-window.CLOUDWISE_API_URL = "http://localhost:5000";
+// Production backend deployed on Vercel Serverless Functions.
+// For local development, temporarily set this to "http://localhost:5000".
+window.CLOUDWISE_API_URL = "https://cloudwise-api.vercel.app";

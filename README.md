@@ -27,14 +27,14 @@ All parameters are set in `backend/src/config/constants.js`.
 | Layer | Technology & platform | Service model | Why |
 |---|---|---|---|
 | Frontend (UI) | HTML, CSS, JavaScript on **Vercel Hobby** | PaaS (managed static hosting) | Serves static files globally over CDN with zero server management. |
-| Backend (API) | Node.js & Express on **Render Free** | PaaS (managed web service) | Runs the stateless REST API without managing operating systems or VMs. |
+| Backend (API) | Node.js & Express on **Vercel Serverless Functions (Hobby)** | PaaS (serverless managed runtime) | Runs the stateless REST API with automatic scale-to-zero and no VM management. |
 | Database | **MongoDB Atlas M0 Free** | DBaaS (managed PaaS capability) | Persists saved scenarios externally so restarts never lose data. |
 | Object storage | Not needed | — | Application stores JSON scenarios only, no uploaded files. |
 | Code hosting | **GitHub Free** (public repository) | SaaS | Version control, commit history, and deployment source. |
 
 ## 4. Proof of zero cost
 
-Free-tier services used: **Vercel Hobby**, **Render Free**, **MongoDB Atlas M0 Free**, and **GitHub Free**.
+Free-tier services used: **Vercel Hobby** (frontend & serverless API), **MongoDB Atlas M0 Free**, and **GitHub Free**.
 
 No credit or debit card was entered, and no paid or pay-as-you-go plan was started.
 
@@ -84,7 +84,7 @@ Example `POST /api/estimate` request:
 ## 7. Important links
 
 - **Live demo (frontend):** https://cloudwise-hackathon-ten.vercel.app
-- **Backend `/health`:** *(add Render `/health` URL after deployment)*
+- **Backend `/health`:** https://cloudwise-api.vercel.app/health
 - **GitHub repository:** https://github.com/harshtyagikhd/CLOUD-HACKATHON-
 - **Demo video (2–3 min):** *(add Google Drive / YouTube link after upload)*
 
