@@ -30,7 +30,7 @@ let dbConnectPromise = null;
 function ensureDbConnected() {
   if (!process.env.MONGODB_URI || mongoose.connection.readyState === 1) return Promise.resolve();
   if (!dbConnectPromise) {
-    dbConnectPromise = mongoose.connect(process.env.MONGODB_URI)
+    dbConnectPromise = mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 5000 })
       .then(() => console.log("Connected to MongoDB Atlas"))
       .catch(error => {
         dbConnectPromise = null;
@@ -41,7 +41,10 @@ function ensureDbConnected() {
 }
 
 app.use(async (req, res, next) => {
-  await ensureDbConnected();
+  // Only block routes that need the database or health check.
+  if (req.path === "/health" || req.path.startsWith("/api/scenarios") || req.path === "/api/compare") {
+    await ensureDbConnected();
+  }
   next();
 });
 
