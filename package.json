@@ -1,0 +1,14 @@
+{
+  "name": "cloudwise-project",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "start": "npm run start --workspace=cloudwise-backend",
+    "dev": "npm run dev --workspace=cloudwise-backend"
+  }
+}

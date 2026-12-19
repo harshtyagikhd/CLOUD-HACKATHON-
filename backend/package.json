@@ -1,0 +1,17 @@
+{
+  "name": "cloudwise-backend",
+  "version": "1.0.0",
+  "description": "CloudWise cloud cost and deployment advisor backend",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
+  }
+}
