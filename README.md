@@ -49,7 +49,7 @@ If all 800 students open CloudWise at once, the static frontend continues to loa
 1. Install dependencies from the root folder: `npm install`
 2. Copy `backend/.env.example` to `backend/.env` and fill in your values.
 3. Inside `backend`, start the server: `npm start`
-4. Open `frontend/index.html` with VS Code Live Server (`frontend/config.js` defaults to `http://localhost:5000`).
+4. Open `frontend/index.html` with VS Code Live Server (for local API testing, set `frontend/config.js` to `http://localhost:5000`).
 
 ### Environment variables (`backend/.env.example`)
 
@@ -94,4 +94,4 @@ This work is my own individual submission by Harsh Tyagi (2500320100534).
 
 **AI tools used:**
 - **ChatGPT** — planning, initial code drafting, and concept clarification.
-- **Antigravity** — code auditing, bug fixes, bonus features, architecture diagram export, Git setup, and demo video preparation.
+- **Antigravity** — code auditing, bug fixes, bonus features, architecture diagram export, Git setup, Vercel deployment, and demo video with AI voiceover (`en-IN-PrabhatNeural`).
