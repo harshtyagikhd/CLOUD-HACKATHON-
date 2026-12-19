@@ -1,0 +1,23 @@
+CLOUDWISE PROJECT — START HERE
+
+1. Extract the ZIP directly into your existing C:\Users\hp\Desktop\cloud\cloudwise folder.
+2. If Windows asks whether to replace package.json, choose Replace. The ZIP contains the complete project package configuration.
+3. Open your existing cloudwise folder in VS Code.
+4. From the cloudwise root folder, open a terminal and run: npm install
+5. Backend folder:
+   - Open terminal in backend
+   - Copy .env.example to .env
+   - Add your MongoDB Atlas connection string to MONGODB_URI
+   - Run: npm start
+6. Frontend:
+   - Open frontend/index.html using VS Code Live Server
+   - frontend/config.js defaults to http://localhost:5000
+7. Test backend at http://localhost:5000/health
+
+IMPORTANT:
+- This is a starter implementation that must be run and tested on your computer.
+- MongoDB Atlas is needed for saving, sharing and comparing scenarios.
+- Never upload backend/.env to GitHub.
+- Do not enter a payment card or start a paid plan.
+- Read README.md and DEPLOYMENT_GUIDE.md before deployment.
+- Review every file and understand it before your individual viva.
