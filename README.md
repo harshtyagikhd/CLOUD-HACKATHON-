@@ -83,7 +83,7 @@ Example `POST /api/estimate` request:
 
 ## 7. Important links
 
-- **Live demo (frontend):** *(add Vercel URL after deployment)*
+- **Live demo (frontend):** https://cloudwise-hackathon-ten.vercel.app
 - **Backend `/health`:** *(add Render `/health` URL after deployment)*
 - **GitHub repository:** https://github.com/harshtyagikhd/CLOUD-HACKATHON-
 - **Demo video (2–3 min):** *(add Google Drive / YouTube link after upload)*
