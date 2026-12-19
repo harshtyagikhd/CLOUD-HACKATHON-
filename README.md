@@ -1,104 +1,73 @@
-# CloudWise — Smart Cloud Cost & Deployment Advisor
-
-**Student:** Harsh Tyagi  
-**University roll number:** 2500320100534  
-**Problem chosen:** Problem 2 — CloudWise  
-**Summary:** Compares cloud models, estimates fictional costs, and simulates elastic scaling.
+# CloudWise
 
 ## 1. Project overview
 
-CloudWise is an educational cloud service-model and cost advisor. A user enters workload details and a 24-hour request curve. The app recommends a service model and deployment model, compares monthly costs using the fictional ABES Cloud rate card, and simulates elastic scaling.
-
-All rates are fictional academic values. The application does not create real cloud resources or charge money.
+- **Project name:** CloudWise — Service-Model and Cost Advisor
+- **Student:** Harsh Tyagi
+- **University roll number:** 2500320100534
+- **Problem chosen:** Problem 2 — CloudWise
+- **Summary:** Recommends cloud models, compares fictional ABES Cloud costs, and simulates 24-hour elastic scaling.
 
 ## 2. System parameters
 
-The values are kept in `backend/src/config/constants.js`.
+All parameters are set in `backend/src/config/constants.js`.
 
 | Parameter | Value |
 |---|---:|
 | Target utilisation | 70% per instance |
-| Minimum instances | 1 at every hour |
-| Scale-up delay | 1 hour |
-| Month | 30 days / 720 hours |
-
-Instances needed = max(1, ceiling(requests per second / (instance capacity × 0.70))).
-
-The simulator activates at most one additional instance per hour. An instance requested during one hour serves traffic from the next hour.
+| Minimum instances | 1, at every hour |
+| Scale-up delay | 1 hour (new instance serves traffic from the next hour) |
 
 ## 3. Technical architecture
 
-- Frontend: HTML, CSS and JavaScript, deployed as a static site on Vercel.
-- Backend: Node.js and Express REST API, deployed as a web service on Render.
-- Database: MongoDB Atlas M0 free cluster, stores saved scenarios.
-- Code: public GitHub repository.
+![CloudWise Architecture](architecture.png)
 
-The browser sends JSON requests to the stateless Express API. The API calculates estimates and stores scenarios in MongoDB Atlas. Important data is not stored in server memory or on local server disk.
+*(PDF version: `architecture.pdf`)*
 
-### Service models by layer
-
-- Frontend static hosting: PaaS-style managed application hosting.
-- Backend API: PaaS-style managed application hosting.
-- MongoDB Atlas: managed database service (DBaaS, commonly considered a managed PaaS capability).
-
-### Architecture diagram
-
-See `architecture.svg`, `architecture.png`, and `architecture.pdf` in the project root. Upload `architecture.png` or `architecture.pdf` to the submission form.
+| Layer | Technology & platform | Service model | Why |
+|---|---|---|---|
+| Frontend (UI) | HTML, CSS, JavaScript on **Vercel Hobby** | PaaS (managed static hosting) | Serves static files globally over CDN with zero server management. |
+| Backend (API) | Node.js & Express on **Render Free** | PaaS (managed web service) | Runs the stateless REST API without managing operating systems or VMs. |
+| Database | **MongoDB Atlas M0 Free** | DBaaS (managed PaaS capability) | Persists saved scenarios externally so restarts never lose data. |
+| Object storage | Not needed | — | Application stores JSON scenarios only, no uploaded files. |
+| Code hosting | **GitHub Free** (public repository) | SaaS | Version control, commit history, and deployment source. |
 
 ## 4. Proof of zero cost
 
-Intended services: Vercel Hobby, Render Free, MongoDB Atlas M0 Free, and GitHub Free. Use only the free plans. Do not enter a credit/debit card, enable a paid plan, or activate pay-as-you-go billing. Confirm each account's current terms before deployment. If a platform asks for a card, stop and choose another approved free option.
+Free-tier services used: **Vercel Hobby**, **Render Free**, **MongoDB Atlas M0 Free**, and **GitHub Free**.
+
+No credit or debit card was entered, and no paid or pay-as-you-go plan was started.
 
 ## 5. Scaling to 800 users
 
-The application uses a separate frontend, stateless API and managed database. If 800 students open it together, the static frontend can be served through the hosting platform's CDN. The API or database connection/throughput is likely to become the bottleneck first. A production architecture would use horizontal API instances or serverless functions, a load balancer, connection pooling, caching where appropriate, and database capacity monitoring. Autoscaling increases compute capacity as demand rises. This student free-tier deployment is not a guarantee of 800-user production capacity; it demonstrates the architecture and simulation concepts.
+If all 800 students open CloudWise at once, the static frontend continues to load through Vercel's CDN. The single free-tier backend API instance or database connection limit would fail first. Elasticity handles this by scaling the stateless API horizontally across multiple instances (or serverless functions) behind a load balancer, paired with database connection pooling and caching.
 
 ## 6. Setup and API
 
-### Backend
+### Run locally
 
-1. Install Node.js LTS.
-2. Open a terminal in `backend`.
-3. Run `npm install`.
-4. Copy `.env.example` to `.env`.
-5. Add your MongoDB Atlas connection string to `MONGODB_URI`.
-6. Set `FRONTEND_URL=http://127.0.0.1:5500`.
-7. Run `npm start`.
+1. Install dependencies from the root folder: `npm install`
+2. Copy `backend/.env.example` to `backend/.env` and fill in your values.
+3. Inside `backend`, start the server: `npm start`
+4. Open `frontend/index.html` with VS Code Live Server (`frontend/config.js` defaults to `http://localhost:5000`).
 
-### Frontend
+### Environment variables (`backend/.env.example`)
 
-Open `frontend/index.html` with VS Code Live Server. The default API URL in `frontend/config.js` is `http://localhost:5000`.
-
-### Environment variables
-
-See `backend/.env.example`: `PORT`, `MONGODB_URI`, `FRONTEND_URL`, `ROLL_NO`, `PROBLEM_NO`, `COMMIT_SHA`.
-
-Never commit `.env`.
+`PORT`, `MONGODB_URI`, `FRONTEND_URL`, `ROLL_NO`, `PROBLEM_NO`, `COMMIT_SHA`
 
 ### API endpoints
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/health` | Deployment health check |
-| GET | `/api/config` | System parameters and rate card |
-| POST | `/api/estimate` | Calculate recommendation, cost breakdown and scaling |
+| GET | `/health` | Returns `roll_no`, `problem`, `commit`, and database status |
+| GET | `/api/config` | System parameters and ABES Cloud rate card |
+| POST | `/api/estimate` | Takes workload JSON and returns full recommendation, cost breakdown, and scaling |
 | GET | `/api/scenarios` | List saved scenarios |
 | POST | `/api/scenarios` | Save a scenario |
-| GET | `/api/scenarios/:id` | Retrieve one scenario |
-| POST | `/api/compare` | Compare exactly two saved scenarios (preserves selection order) |
+| GET | `/api/scenarios/:id` | Retrieve one saved scenario |
+| POST | `/api/compare` | Compare two saved scenarios |
 
-### Bonus features implemented
-
-1. **Mixed IaaS plan auto-optimiser** — automatically evaluates all combinations of reserved base-load instances plus on-demand peak instances to find the lowest monthly compute cost.
-2. **48-month break-even chart** — SVG cumulative cost comparison showing the exact month where on-premise (`₹2,40,000` upfront + `₹3,000/mo` upkeep) becomes cheaper than On-demand IaaS, Reserved IaaS, Mixed IaaS, and Elastic PaaS.
-3. **PDF scenario report export** — one-click **Export PDF report** button generates a clean printable summary report (`window.print()`).
-
-### Additional bug fixes
-
-- **Cheapest VM selection** in `chooseIaasSize()`: compares total hourly cost across Small, Medium, and Large VMs rather than picking the first single-VM fit.
-- **Vercel `/scenario/:id` deep links**: dynamic `<base href="/">` guard in `frontend/index.html` and rewrite to `/index.html` in `frontend/vercel.json` so shared links load CSS/JS cleanly while keeping Live Server working locally.
-
-Example `POST /api/estimate` body:
+Example `POST /api/estimate` request:
 
 ```json
 {
@@ -112,15 +81,17 @@ Example `POST /api/estimate` body:
 }
 ```
 
-For custom traffic, send `trafficCurve` as an array of exactly 24 non-negative numbers.
-
 ## 7. Important links
 
-- Live frontend (Vercel): add after deploying `frontend/` to Vercel.
-- Backend health (Render): add after deploying `backend/` to Render (`/health`).
-- GitHub repository: https://github.com/harshtyagikhd/CLOUD-HACKATHON-
-- Demo video: add unlisted YouTube or Google Drive link after uploading.
+- **Live demo (frontend):** *(add Vercel URL after deployment)*
+- **Backend `/health`:** *(add Render `/health` URL after deployment)*
+- **GitHub repository:** https://github.com/harshtyagikhd/CLOUD-HACKATHON-
+- **Demo video (2–3 min):** *(add Google Drive / YouTube link after upload)*
 
 ## 8. Declaration
 
-This project is an individual submission by Harsh Tyagi. AI assistance was used for planning, code drafting, debugging support and documentation. The student must review, test, understand and be able to explain all submitted code, and must declare AI use accurately in the official form.
+This work is my own individual submission by Harsh Tyagi (2500320100534).
+
+**AI tools used:**
+- **ChatGPT** — planning, initial code drafting, and concept clarification.
+- **Antigravity** — code auditing, bug fixes, bonus features, architecture diagram export, Git setup, and demo video preparation.
