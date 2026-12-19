@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/scenario/(.*)", "destination": "/index.html" }
+  ]
+}

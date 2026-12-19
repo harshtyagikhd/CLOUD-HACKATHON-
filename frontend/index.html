@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CloudWise helps startups compare cloud service models, costs and elastic scaling.">
+  <title>CloudWise | Cloud Cost & Deployment Advisor</title>
+  <script>
+    if (/^\/scenario\/[a-f\d]{24}\/?$/i.test(location.pathname)) {
+      document.write('<base href="/">');
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">C</span><span>cloudwise</span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-link active" href="#dashboard" data-page="dashboard"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#advisor" data-page="advisor"><span>✧</span> Cloud advisor</a>
+        <a class="nav-link" href="#scaling" data-page="scaling"><span>⌁</span> Scaling simulator</a>
+        <a class="nav-link" href="#scenarios" data-page="scenarios"><span>▤</span> Saved scenarios</a>
+        <a class="nav-link" href="#how" data-page="how"><span>ⓘ</span> How we decide</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="student-card">
+          <div class="avatar">HT</div>
+          <div><strong>Harsh Tyagi</strong><small>CloudWise · Problem 2</small></div>
+        </div>
+        <small class="sidebar-note">Fundamental Cloud Computing<br>ABES Engineering College</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><span class="eyebrow">CLOUD INTELLIGENCE</span><h1 id="pageTitle">Overview</h1></div>
+        <div class="top-actions"><span class="status-pill"><i></i> Simulation mode</span><button class="primary-btn small" id="newScenarioBtn">＋ New estimate</button></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="hero-tag">SMARTER CLOUD DECISIONS</span>
+            <h2>Build smarter.<br><em>Scale confidently.</em></h2>
+            <p>Compare cloud service models, understand your monthly costs and see how elastic scaling responds to real workload patterns.</p>
+            <button class="hero-btn" data-go="advisor">Create workload estimate <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="cloud-icon">☁</div><div class="orbit-dot dot-one"></div><div class="orbit-dot dot-two"></div>
+            <div class="art-caption">CLOUD / COMPUTE / SCALE</div>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>Cloud overview</h2></div><span class="muted">Fictional ABES Cloud rate card · INR</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Target utilisation</span><span class="stat-icon">◉</span></div><strong>70<span>%</span></strong><small>Per compute instance</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Minimum instances</span><span class="stat-icon">▣</span></div><strong>01</strong><small>Always available</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Scale-up delay</span><span class="stat-icon">◷</span></div><strong>1<span> hr</span></strong><small>New instance serves next hour</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Billing period</span><span class="stat-icon">▤</span></div><strong>720<span> hrs</span></strong><small>30-day simulated month</small></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel concept-panel"><div class="panel-head"><div><span class="eyebrow">CLOUD FUNDAMENTALS</span><h3>Choose the right cloud model</h3></div><span class="sparkle">✦</span></div>
+            <div class="model-list">
+              <div class="model-row"><span class="model-icon purple">I</span><div><strong>IaaS</strong><small>Virtual machines, storage and network control</small></div><span class="model-arrow">→</span></div>
+              <div class="model-row"><span class="model-icon blue">P</span><div><strong>PaaS</strong><small>Managed platform to deploy applications</small></div><span class="model-arrow">→</span></div>
+              <div class="model-row"><span class="model-icon green">S</span><div><strong>SaaS</strong><small>Ready-to-use software subscription</small></div><span class="model-arrow">→</span></div>
+            </div>
+          </article>
+          <article class="panel rate-panel"><div class="panel-head"><div><span class="eyebrow">ABES CLOUD RATE CARD</span><h3>Sample compute pricing</h3></div><span class="rate-label">SIMULATED</span></div>
+            <div class="rate-line"><span>IaaS Small <small>100 req/s</small></span><strong>₹4 <small>/ hr</small></strong></div>
+            <div class="rate-line"><span>IaaS Medium <small>200 req/s</small></span><strong>₹8 <small>/ hr</small></strong></div>
+            <div class="rate-line"><span>IaaS Large <small>400 req/s</small></span><strong>₹16 <small>/ hr</small></strong></div>
+            <div class="rate-line"><span>PaaS instance <small>150 req/s</small></span><strong>₹6 <small>/ hr</small></strong></div>
+            <p class="fine-print">All prices are fictional academic values. No real cloud charges are made.</p>
+          </article>
+        </div>
+        <div class="bottom-callout"><div class="callout-icon">✧</div><div><strong>Ready to understand your workload?</strong><p>Enter your traffic pattern and requirements to receive a cloud recommendation.</p></div><button class="text-btn" data-go="advisor">Start analysing →</button></div>
+      </section>
+
+      <section class="page" id="page-advisor">
+        <div class="page-intro"><span class="eyebrow">WORKLOAD ANALYSIS</span><h2>Tell us about your workload</h2><p>CloudWise uses your requirements and the fictional ABES rate card to create a recommendation and monthly cost estimate.</p></div>
+        <form id="workloadForm" class="panel form-panel">
+          <div class="form-section-title"><span class="step-number">01</span><div><h3>Workload details</h3><p>Basic information about your application.</p></div></div>
+          <div class="form-grid">
+            <label>Scenario name<input id="scenarioName" value="College ERP workload" maxlength="80" required></label>
+            <label>Number of users<input id="users" type="number" min="1" max="1000000" value="800" required></label>
+            <label>Storage required (GB)<input id="storageGb" type="number" min="0" max="1000000" value="100" required></label>
+            <label>Monthly data transfer out (GB)<input id="dataOutGb" type="number" min="0" max="1000000" value="50" required></label>
+          </div>
+          <div class="form-section-title separated"><span class="step-number">02</span><div><h3>Technical requirements</h3><p>These requirements influence the cloud service and deployment model.</p></div></div>
+          <div class="toggle-list">
+            <label class="toggle-row"><span><strong>OS-level control required</strong><small>Need direct control over the operating system and virtual machine.</small></span><input id="needsOsControl" type="checkbox"><i></i></label>
+            <label class="toggle-row"><span><strong>Data must stay on campus</strong><small>Data residency is restricted to campus-controlled infrastructure.</small></span><input id="dataMustStayOnCampus" type="checkbox"><i></i></label>
+          </div>
+          <div class="form-section-title separated"><span class="step-number">03</span><div><h3>24-hour traffic pattern</h3><p>Choose a template or edit the hourly requests per second values.</p></div></div>
+          <div class="template-row"><label class="template-select">Traffic template<select id="template"><option value="college-erp">College ERP</option><option value="food-delivery">Food delivery</option><option value="steady">Steady traffic</option><option value="custom">Custom (keep edited values)</option></select></label><span class="muted">Requests per second (req/s)</span></div>
+          <div class="traffic-inputs" id="trafficInputs"></div>
+          <div class="form-actions"><span class="muted">All calculations use the published ABES Cloud rate card.</span><button class="primary-btn" type="submit">Generate cloud estimate <span>→</span></button></div>
+        </form>
+        <div id="estimateResults" class="results-area hidden"></div>
+      </section>
+
+      <section class="page" id="page-scaling">
+        <div class="page-intro"><span class="eyebrow">ELASTICITY & SCALABILITY</span><h2>24-hour scaling simulator</h2><p>See how a one-hour scale-up delay affects available capacity, SLA breaches and compute cost.</p></div>
+        <div id="scalingEmpty" class="panel empty-state"><div class="empty-symbol">⌁</div><h3>No workload simulation yet</h3><p>Generate an estimate first. The simulator will use its traffic curve.</p><button class="primary-btn" data-go="advisor">Create an estimate</button></div>
+        <div id="scalingResults" class="hidden"></div>
+      </section>
+
+      <section class="page" id="page-scenarios">
+        <div class="page-intro"><span class="eyebrow">YOUR CLOUD DESIGNS</span><h2>Saved scenarios</h2><p>Save estimates to MongoDB Atlas and open a unique shareable link for each scenario.</p></div>
+        <div class="panel"><div class="panel-head"><div><h3>Scenario library</h3><p class="muted">Your most recent saved workload estimates.</p></div><button class="outline-btn" id="refreshScenarios">↻ Refresh</button></div><div id="scenarioList" class="scenario-list"><div class="empty-inline">Connect MongoDB Atlas to load saved scenarios.</div></div></div>
+        <div class="panel compare-panel"><div class="panel-head"><div><h3>Compare two scenarios</h3><p class="muted">Select any two saved scenarios for a side-by-side comparison.</p></div></div><div class="compare-controls"><select id="compareOne"><option value="">First scenario</option></select><select id="compareTwo"><option value="">Second scenario</option></select><button class="primary-btn" id="compareBtn">Compare</button></div><div id="compareResult"></div></div>
+      </section>
+
+      <section class="page" id="page-how">
+        <div class="page-intro"><span class="eyebrow">TRANSPARENT RECOMMENDATIONS</span><h2>How CloudWise decides</h2><p>Every recommendation is rule-based and visible. These are educational simulations, not real provider quotations.</p></div>
+        <div class="panel rules-panel">
+          <h3>Service model rules</h3>
+          <div class="rule-item"><b>01</b><div><strong>IaaS</strong><p>Recommended when OS-level control is required, because virtual machines provide operating-system control.</p></div></div>
+          <div class="rule-item"><b>02</b><div><strong>SaaS</strong><p>For a workload with at least 500 users and no OS-level control requirement, the advisor selects a subscription-style software model.</p></div></div>
+          <div class="rule-item"><b>03</b><div><strong>PaaS</strong><p>For other workloads without OS-level control, a managed application platform reduces infrastructure administration.</p></div></div>
+          <h3 class="rules-subhead">Deployment model rules</h3>
+          <div class="rule-item"><b>01</b><div><strong>Private Cloud</strong><p>Selected when data must stay on campus.</p></div></div>
+          <div class="rule-item"><b>02</b><div><strong>Hybrid Cloud</strong><p>Selected for 500 or more users when there is no campus-only data requirement.</p></div></div>
+          <div class="rule-item"><b>03</b><div><strong>Public Cloud</strong><p>Selected when there is no campus-only data requirement and the workload has fewer than 500 users.</p></div></div>
+          <h3 class="rules-subhead">Simulation and cost rules</h3>
+          <ul class="plain-list">
+            <li>Target utilisation is 70% of each instance's stated capacity.</li>
+            <li>At least one instance is kept available.</li>
+            <li>A new instance requested for scale-up becomes available from the next hour; only one additional instance is activated per hour.</li>
+            <li>Reserved IaaS receives a 40% discount and is charged for all 720 hours.</li>
+            <li>Storage costs ₹2 per GB-month and data transfer out costs ₹5 per GB.</li>
+            <li>SaaS costs ₹150 per user per month.</li>
+            <li>On-premise cost is ₹2,40,000 divided over 36 months, plus ₹3,000 monthly power and upkeep.</li>
+          </ul>
+        </div>
+        <div class="notice"><strong>Academic use only:</strong> All prices and capacity values are from the fictional ABES Cloud rate card in the CloudWise problem statement. No real billing is performed.</div>
+      </section>
+
+      <footer><span>© 2026 CloudWise · Built for Fundamental Cloud Computing</span><span>Problem 2 · Units 1–3</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
